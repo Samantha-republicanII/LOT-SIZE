@@ -1,0 +1,312 @@
+
+
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html, body {
+    background: #101014;
+    color: #e0e0e0;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+    letter-spacing: 0.01em;
+  }
+  body {
+    background: linear-gradient(135deg, #181824 0%, #101014 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cinematic-container {
+    background: rgba(20, 20, 30, 0.98);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.65), 0 1.5px 0 #1d9e75;
+    padding: 2.5rem 1.5rem 2rem 1.5rem;
+    max-width: 420px;
+    margin: 2.5rem auto;
+    border: 1.5px solid #232336;
+    backdrop-filter: blur(2.5px);
+    transition: box-shadow 0.3s;
+  }
+  .cinematic-container:focus-within, .cinematic-container:hover {
+    box-shadow: 0 12px 40px 0 #1d9e75cc, 0 1.5px 0 #1d9e75;
+  }
+  label, .select, .input, .btn, option {
+    color: #e0e0e0 !important;
+    background: #181824 !important;
+    border-color: #232336 !important;
+  }
+  .btn-success {
+    background: linear-gradient(90deg, #1d9e75 60%, #0e3c2e 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 2px 8px #1d9e7533;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: background 0.2s;
+  }
+  .btn-success:hover {
+    background: linear-gradient(90deg, #23c88a 60%, #1d9e75 100%) !important;
+  }
+  .input:focus, .select:focus {
+    border-color: #1d9e75 !important;
+    box-shadow: 0 0 0 1.5px #1d9e7555;
+  }
+  .alert-warning {
+    background: #2a1a1a !important;
+    color: #ffb74d !important;
+    border-color: #ff9800 !important;
+  }
+  .select option {
+    background: #232336 !important;
+    color: #e0e0e0 !important;
+  }
+  ::selection {
+    background: #1d9e75;
+    color: #fff;
+  }
+  /* Cinematic accent bar */
+  .cinematic-bar {
+    height: 4px;
+    width: 60px;
+    background: linear-gradient(90deg, #1d9e75 60%, #23c88a 100%);
+    border-radius: 2px;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: 0 0 8px #1d9e75cc;
+  }
+</style>
+
+<div class="cinematic-container">
+  <div class="cinematic-bar"></div>
+  <h2 class="sr-only">Forex lot size and risk-to-reward calculator</h2>
+
+  <div style="display:flex; align-items:center; gap:10px; margin-bottom:1.25rem;">
+    <i class="ti ti-adjustments-horizontal" style="font-size:22px; color:#1D9E75; filter: drop-shadow(0 0 6px #1d9e75cc);" aria-hidden="true"></i>
+    <span style="font-size:18px; font-weight:600; letter-spacing:0.04em; color:#fff; text-shadow:0 2px 8px #1d9e7533;">Position size & R:R</span>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:12px;">
+
+    <div>
+      <label style="font-size:13px; color:var(--color-text-secondary); display:block; margin-bottom:4px;">Currency pair</label>
+      <select id="pair" class="select select-bordered w-full select-sm" style="height:40px;">
+        <option value="EURUSD">EUR/USD</option>
+        <option value="GBPUSD">GBP/USD</option>
+        <option value="AUDUSD">AUD/USD</option>
+        <option value="NZDUSD">NZD/USD</option>
+        <option value="USDJPY">USD/JPY</option>
+        <option value="EURJPY">EUR/JPY</option>
+        <option value="GBPJPY">GBP/JPY</option>
+        <option value="USDCAD">USD/CAD</option>
+        <option value="USDCHF">USD/CHF</option>
+        <option value="XAUUSD">XAU/USD</option>
+        <option value="NAS100">NAS100</option>
+      </select>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;">
+      <div>
+        <label style="font-size:13px; color:var(--color-text-secondary); display:block; margin-bottom:4px;">Account balance</label>
+        <input id="balance" type="number" placeholder="500" class="input input-bordered w-full input-sm" style="height:40px;" />
+      </div>
+      <div>
+        <label style="font-size:13px; color:var(--color-text-secondary); display:block; margin-bottom:4px;">Risk %</label>
+        <input id="risk" type="number" step="0.1" placeholder="1" class="input input-bordered w-full input-sm" style="height:40px;" />
+      </div>
+    </div>
+
+    <div>
+      <label style="font-size:13px; color:var(--color-text-secondary); display:block; margin-bottom:4px;">Account currency</label>
+      <select id="acct" class="select select-bordered w-full select-sm" style="height:40px;">
+        <option value="1">USD</option>
+        <option value="130">KES (÷130 to USD)</option>
+        <option value="0.92">EUR (×1.09 to USD)</option>
+        <option value="0.79">GBP (×1.27 to USD)</option>
+      </select>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;">
+      <div>
+        <label style="font-size:13px; color:var(--color-text-secondary); display:block; margin-bottom:4px;">Entry price</label>
+        <input id="entry" type="number" step="0.00001" placeholder="1.08500" class="input input-bordered w-full input-sm" style="height:40px;" />
+      </div>
+      <div>
+        <label style="font-size:13px; color:var(--color-text-secondary); display:block; margin-bottom:4px;">Stop loss</label>
+        <input id="sl" type="number" step="0.00001" placeholder="1.08200" class="input input-bordered w-full input-sm" style="height:40px;" />
+      </div>
+    </div>
+
+    <div>
+      <label style="font-size:13px; color:var(--color-text-secondary); display:block; margin-bottom:4px;">Take profit <span style="color:var(--color-text-tertiary); font-size:12px;">(optional — for R:R)</span></label>
+      <input id="tp" type="number" step="0.00001" placeholder="1.09100" class="input input-bordered w-full input-sm" style="height:40px;" />
+    </div>
+
+    <button onclick="calculate()" class="btn btn-success btn-sm w-full">
+      <i class="ti ti-calculator" aria-hidden="true"></i> Calculate
+    </button>
+  </div>
+
+  <div id="result-area" style="display:none; margin-top:1.25rem;">
+    <div style="border-top:0.5px solid var(--color-border-tertiary); padding-top:1rem; margin-bottom:0.75rem; font-size:12px; color:var(--color-text-tertiary); text-align:center;">Result</div>
+
+    <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-lg); padding:1.25rem 1rem; text-align:center; margin-bottom:12px;">
+      <div style="font-size:13px; color:var(--color-text-secondary); margin-bottom:4px;">Recommended lot size</div>
+      <div id="res-lot" style="font-size:38px; font-weight:500; line-height:1.1;">—</div>
+      <div id="res-lotlabel" style="font-size:13px; color:var(--color-text-secondary); margin-top:4px;">—</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:10px;">
+      <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:12px;">
+        <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:2px;">SL pips</div>
+        <div id="res-sl-pips" style="font-size:20px; font-weight:500;">—</div>
+      </div>
+      <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:12px;">
+        <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:2px;">$ at risk</div>
+        <div id="res-risk" style="font-size:20px; font-weight:500;">—</div>
+      </div>
+      <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:12px;">
+        <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:2px;">Pip value / lot</div>
+        <div id="res-pipval" style="font-size:20px; font-weight:500;">—</div>
+      </div>
+      <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:12px;">
+        <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:2px;">Units</div>
+        <div id="res-units" style="font-size:20px; font-weight:500;">—</div>
+      </div>
+    </div>
+
+    <div id="rr-card" style="display:none; border-radius:var(--border-radius-lg); border:0.5px solid var(--color-border-tertiary); padding:1rem; margin-bottom:10px;">
+      <div style="font-size:13px; color:var(--color-text-secondary); margin-bottom:8px;">Risk : Reward breakdown</div>
+      <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;">
+        <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:10px;">
+          <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:2px;">TP pips</div>
+          <div id="res-tp-pips" style="font-size:18px; font-weight:500;">—</div>
+        </div>
+        <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:10px;">
+          <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:2px;">R:R ratio</div>
+          <div id="res-rr" style="font-size:18px; font-weight:500;">—</div>
+        </div>
+        <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:10px;">
+          <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:2px;">Potential profit</div>
+          <div id="res-profit" style="font-size:18px; font-weight:500; color:var(--color-text-success);">—</div>
+        </div>
+        <div style="background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:10px;">
+          <div style="font-size:12px; color:var(--color-text-secondary); margin-bottom:2px;">Min win rate</div>
+          <div id="res-minwr" style="font-size:18px; font-weight:500;">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="res-warn" style="display:none;" class="alert alert-warning py-2 px-3" style="font-size:13px;">
+      <i class="ti ti-alert-triangle" style="font-size:16px;" aria-hidden="true"></i>
+      <span id="res-warn-text"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const PAIRS = {
+  EURUSD: { pipSize:0.0001, contractSize:100000, pipValueUSD: (pip,lots,price) => pip * contractSz(lots) },
+  GBPUSD: { pipSize:0.0001, contractSize:100000 },
+  AUDUSD: { pipSize:0.0001, contractSize:100000 },
+  NZDUSD: { pipSize:0.0001, contractSize:100000 },
+  USDJPY: { pipSize:0.01,   contractSize:100000, jpyQuote:true },
+  EURJPY: { pipSize:0.01,   contractSize:100000, jpyQuote:true },
+  GBPJPY: { pipSize:0.01,   contractSize:100000, jpyQuote:true },
+  USDCAD: { pipSize:0.0001, contractSize:100000, nonUSDquote:true },
+  USDCHF: { pipSize:0.0001, contractSize:100000, nonUSDquote:true },
+  XAUUSD: { pipSize:0.1,    contractSize:100 },
+  NAS100: { pipSize:1,      contractSize:1 }
+};
+
+function getPipValuePerLot(pairKey, entryPrice) {
+  const p = PAIRS[pairKey];
+  if(pairKey === 'NAS100') {
+    return p.pipSize * 1;
+  }
+  if(pairKey === 'XAUUSD') {
+    return p.pipSize * p.contractSize;
+  }
+  if(p.jpyQuote) {
+    return (p.pipSize * p.contractSize) / entryPrice;
+  }
+  if(p.nonUSDquote) {
+    return (p.pipSize * p.contractSize) / entryPrice;
+  }
+  return p.pipSize * p.contractSize;
+}
+
+function lotLabel(lot) {
+  if(lot >= 1)    return lot.toFixed(2) === '1.00' ? 'Standard lot' : 'Standard lots';
+  if(lot >= 0.1)  return 'Mini lot' + (lot >= 0.2 ? 's' : '');
+  return 'Micro lot' + (lot >= 0.02 ? 's' : '');
+}
+
+function calculate() {
+  const pairKey = document.getElementById('pair').value;
+  const balance = parseFloat(document.getElementById('balance').value);
+  const riskPct = parseFloat(document.getElementById('risk').value);
+  const entry   = parseFloat(document.getElementById('entry').value);
+  const sl      = parseFloat(document.getElementById('sl').value);
+  const tp      = parseFloat(document.getElementById('tp').value);
+  const acctRate = parseFloat(document.getElementById('acct').value);
+
+  if(!balance || !riskPct || !entry || !sl) { alert('Please fill in balance, risk %, entry, and stop loss.'); return; }
+  if(entry === sl) { alert('Entry and stop loss cannot be the same.'); return; }
+
+  const p = PAIRS[pairKey];
+  const balanceUSD = acctRate <= 1 ? balance / acctRate : balance / acctRate;
+  const riskUSD    = (balance / acctRate) * (riskPct / 100);
+
+  const slDistance = Math.abs(entry - sl);
+  const slPips     = slDistance / p.pipSize;
+
+  const pipValPerLot = getPipValuePerLot(pairKey, entry);
+  const rawLots  = riskUSD / (slPips * pipValPerLot);
+  const lots     = Math.floor(rawLots * 100) / 100;
+  const actualRisk = lots * slPips * pipValPerLot;
+
+  document.getElementById('res-lot').textContent     = lots.toFixed(2);
+  document.getElementById('res-lotlabel').textContent = lotLabel(lots);
+  document.getElementById('res-sl-pips').textContent  = slPips.toFixed(1);
+  document.getElementById('res-risk').textContent     = '$' + actualRisk.toFixed(2);
+  document.getElementById('res-pipval').textContent   = '$' + pipValPerLot.toFixed(4);
+  document.getElementById('res-units').textContent    = (lots * p.contractSize).toLocaleString();
+
+  const rrCard = document.getElementById('rr-card');
+  if(tp && !isNaN(tp) && tp !== entry) {
+    const tpDistance = Math.abs(tp - entry);
+    const tpPips     = tpDistance / p.pipSize;
+    const rr         = tpPips / slPips;
+    const profit     = lots * tpPips * pipValPerLot;
+    const minWR      = (1 / (1 + rr)) * 100;
+
+    document.getElementById('res-tp-pips').textContent = tpPips.toFixed(1);
+    document.getElementById('res-rr').textContent      = '1 : ' + rr.toFixed(2);
+    document.getElementById('res-profit').textContent  = '+$' + profit.toFixed(2);
+    document.getElementById('res-minwr').textContent   = minWR.toFixed(1) + '%';
+
+    const rrNum = document.getElementById('res-rr');
+    rrNum.style.color = rr >= 2 ? 'var(--color-text-success)' : rr >= 1 ? 'var(--color-text-warning)' : 'var(--color-text-danger)';
+
+    rrCard.style.display = 'block';
+  } else {
+    rrCard.style.display = 'none';
+  }
+
+  const warn = document.getElementById('res-warn');
+  const warnText = document.getElementById('res-warn-text');
+  if(lots < 0.01) {
+    warn.style.display = 'flex';
+    warnText.textContent = 'Risk too small for a 0.01 micro lot. Increase balance or risk %.';
+  } else if(riskPct > 2) {
+    warn.style.display = 'flex';
+    warnText.textContent = 'Risking over 2% per trade — check your risk rules.';
+  } else {
+    warn.style.display = 'none';
+  }
+
+  document.getElementById('result-area').style.display = 'block';
+}
+</script>
